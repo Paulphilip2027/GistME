@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { getGistMEApiStatus } from "./src/services/gistmeApi";
 import {
   Animated, Pressable, SafeAreaView, ScrollView, StatusBar,
   StyleSheet, Text, TextInput, View
@@ -102,6 +103,15 @@ function Placeholder({ tab }: { tab: Exclude<Tab, "Communicate"> }) {
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("Communicate");
+  const [apiStatus, setApiStatus] = useState<"checking" | "online" | "offline">("checking");
+
+  useEffect(() => {
+    let active = true;
+    getGistMEApiStatus()
+      .then((result) => { if (active) setApiStatus(result.status === "online" ? "online" : "offline"); })
+      .catch(() => { if (active) setApiStatus("offline"); });
+    return () => { active = false; };
+  }, []);
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="light-content" backgroundColor={COLORS.bg} />
@@ -110,7 +120,7 @@ export default function App() {
           <View style={styles.brandMark}><Text style={styles.brandMarkText}>G</Text></View>
           <Text style={styles.brand}>Gist<Text style={styles.brandGold}>ME</Text></Text>
           <View style={{ flex: 1 }} />
-          <View style={styles.onlineDot} /><Text style={styles.onlineText}>READY</Text>
+          <View style={[styles.onlineDot, apiStatus === "online" ? styles.apiOnline : apiStatus === "offline" ? styles.apiOffline : styles.apiChecking]} /><Text style={styles.onlineText}>{apiStatus === "online" ? "API ONLINE" : apiStatus === "offline" ? "API OFFLINE" : "CONNECTING"}</Text>
         </View>
         <View style={styles.content}>
           {tab === "Communicate" ? <Communicate /> : <Placeholder tab={tab} />}
@@ -138,7 +148,10 @@ const styles = StyleSheet.create({
   brand: { color: COLORS.white, fontSize: 21, fontWeight: "800", letterSpacing: 0.3 },
   brandGold: { color: COLORS.gold },
   onlineDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: COLORS.green, marginRight: 6 },
-  onlineText: { color: COLORS.muted, fontSize: 10, letterSpacing: 1.4 },
+  onlineText: { color: COLORS.muted, fontSize: 10, letterSpacing: 1.1 },
+  apiOnline: { backgroundColor: COLORS.green },
+  apiOffline: { backgroundColor: "#E58A72" },
+  apiChecking: { backgroundColor: COLORS.gold },
   content: { flex: 1 },
   screen: { flex: 1, paddingHorizontal: 22, paddingTop: 24 },
   topRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
