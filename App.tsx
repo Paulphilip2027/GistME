@@ -108,7 +108,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     getGistMEApiStatus()
-      .then((result) => { if (active) setApiStatus(result.status === "online" ? "online" : "offline"); })
+      .then((result) => { if (active) setApiStatus(result.api === "online" ? "online" : "offline"); })
       .catch(() => { if (active) setApiStatus("offline"); });
     return () => { active = false; };
   }, []);
