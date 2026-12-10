@@ -3,14 +3,13 @@ export const GISTME_API_BASE_URL =
 
 export type GistMEApiStatus = {
   service: string;
-  status: "online" | "degraded" | "offline";
-  version?: string;
-  stage?: string;
-  capabilities?: {
-    authentication?: boolean;
-    ai_voice?: boolean;
-    payments?: boolean;
-    remote_access?: boolean;
+  api: "online" | "degraded" | "offline";
+  app: string;
+  features?: {
+    authentication?: "not_configured" | "connected";
+    ai_voice?: "not_connected" | "connected";
+    payments?: "not_connected" | "connected";
+    remote_access?: "not_enabled" | "enabled";
   };
 };
 
