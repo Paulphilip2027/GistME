@@ -41,3 +41,7 @@ Global Access must check provider terms, country eligibility, account requiremen
 ## Browser preview
 
 Open the live GistME browser preview at https://gistme-api.paulochochephilip2027.workers.dev/. The API health endpoint remains available at `/health`, and the API status endpoint at `/api/status`. This is a UI preview; live AI voice, authentication, payments, and remote access are not connected yet.
+
+
+## Trial and access policy
+The separate 7-day download trial and one-month apps/websites trial schema is documented in [docs/trials-and-entitlements.md](docs/trials-and-entitlements.md). The Appwrite profile fields are provisioned, but trial enforcement, authentication and payment settlement are not live yet.
