@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "GistME",
+    "slug": "gistme",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "gistme",
+    "splash": {
+      "backgroundColor": "#061A14"
+    },
+    "android": {
+      "package": "com.royaltytech.gistme",
+      "versionCode": 1,
+      "permissions": ["RECORD_AUDIO"]
+    },
+    "ios": {
+      "bundleIdentifier": "com.royaltytech.gistme"
+    }
+  }
+}
