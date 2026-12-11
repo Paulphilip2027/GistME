@@ -21,7 +21,7 @@ This document records the current product rules. It does not claim payment settl
 
 ## Appwrite schema
 Database: `gistme_core`; profile table: `user_profiles`.
-The profile table includes nullable download and apps trial timestamps, apps access status, and apps paid-through timestamp. The `wallet_ledger` table is prepared for transaction records but remains closed to public writes.
+The profile table includes nullable download and apps trial timestamps, apps access status, and apps paid-through timestamp. The `wallet_accounts` table now stores one private account per user (`user_id`, `balance_minor`, `currency`, `status`, timestamps) with a unique user index and row security enabled. It has no public permissions. The `wallet_ledger` table is prepared for transaction records and also remains closed to public writes. No wallet rows or money movements have been created.
 
 ## Security and payment requirements
 1. Authenticate users through Appwrite Account.
