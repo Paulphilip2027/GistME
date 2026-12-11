@@ -6,6 +6,7 @@ GistME is a voice-first AI companion and digital-access platform being built by 
 - Expo React Native application with Communicate, Promote, Download and Account navigation.
 - Chat mode connected to the GistME Cloudflare Worker AI endpoint.
 - Appwrite email/password account registration, sign-in, current-user session and sign-out in the mobile app.
+- Private `wallet_accounts` schema with one unique account per user; no public write permissions.
 - Appwrite web platform registered for the browser preview.
 - Account screen with profile details, wallet-state display and proposed subscription plans.
 - Cloudflare Worker AI binding for conversational replies.
