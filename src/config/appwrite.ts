@@ -1,4 +1,4 @@
-import { Client, Account, TablesDB } from "react-native-appwrite";
+import { Client, Account } from "react-native-appwrite";
 
 export const APPWRITE_ENDPOINT = "https://nyc.cloud.appwrite.io/v1";
 export const APPWRITE_PROJECT_ID = "6b1aae58003e3f98611e";
@@ -9,6 +9,6 @@ const client = new Client()
   .setProject(APPWRITE_PROJECT_ID);
 
 export const account = new Account(client);
-export const tables = new TablesDB(client);
 
-// Keep privileged API keys and all payment/AI provider secrets on a trusted server.
+// Privileged API keys and wallet/payment writes must remain on trusted servers.
+// TablesDB access will be added through a compatible SDK/server function.
