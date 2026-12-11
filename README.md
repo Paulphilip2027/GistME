@@ -1,18 +1,23 @@
 # GistME
 
-GistME is a voice-first AI companion and digital-access platform.
+GistME is a voice-first AI companion and digital-access platform being built by Royalty Tech.
 
-## Initial foundation
-- Expo React Native mobile application.
-- Voice-first Communicate screen with a glowing assistant orb.
-- Separate Chat mode.
-- Bottom navigation: Communicate, Promote, Download, Account.
-- Appwrite project configuration and a dedicated GistME Core TablesDB schema.
-- Cloudflare Worker API foundation with health/status routes.
-- Typed mobile API client in `src/services/gistmeApi.ts`.
+## Current foundation
+- Expo React Native application with Communicate, Promote, Download and Account navigation.
+- Chat mode connected to the GistME Cloudflare Worker AI endpoint.
+- Appwrite email/password account registration, sign-in, current-user session and sign-out in the mobile app.
+- Appwrite web platform registered for the browser preview.
+- Account screen with profile details, wallet-state display and proposed subscription plans.
+- Cloudflare Worker AI binding for conversational replies.
+- Existing health and status endpoints preserved.
 
-## Run locally
-1. Install Node.js and the Expo tooling.
+## Live browser preview
+https://gistme-api.paulochochephilip2027.workers.dev/
+
+The preview provides an AI chat experience and an Appwrite account screen. Browser account creation/sign-in depends on Appwrite SDK loading and the registered web platform. Test it with your own email; do not send passwords or OTPs in ChatGPT.
+
+## Mobile app
+1. Install Node.js and Expo tooling.
 2. Run `npm install`.
 3. Run `npx expo start`.
 4. Open with Expo Go or an Android development build.
@@ -22,26 +27,25 @@ GistME is a voice-first AI companion and digital-access platform.
 - Appwrite project ID: `6b1aae58003e3f98611e`
 - Appwrite database ID: `gistme_core`
 - Cloudflare API base URL: `https://gistme-api.paulochochephilip2027.workers.dev`
-- Public status endpoint: `/api/status`
 - Health endpoint: `/health`
-
-The mobile API helper currently reads the public status endpoint only. It does not authenticate users, send private data, create remote sessions, or process payments.
+- Status endpoint: `/api/status`
+- AI chat endpoint: `POST /api/chat`
 
 ## Security
-The GitHub repository is intentionally public. Only public client identifiers belong in the mobile app. Never commit Appwrite API keys, AI provider keys, payment secrets, passwords, signing keys, or private customer data. Privileged operations must run on a trusted server after authentication and authorization are implemented.
-
-Appwrite tables currently have no client permissions configured. Keep them closed until authentication and per-user row security have been designed and tested.
+The repository is public. Only public client identifiers belong in the mobile app. Never commit Appwrite API keys, AI provider keys, payment secrets, passwords, signing keys or private customer data. Appwrite database tables remain closed to public writes. Wallet and ledger changes must be performed by trusted server-side code after authentication and authorization are implemented.
 
 ## Current limitations
-The voice interface is a UI foundation. Live speech recognition, speech synthesis, AI responses, authentication, payments, remote browser sessions, cloud Android, and advertiser integrations are not yet connected. No payment or paid cloud session is activated in this starter.
+- AI chat has been deployed using Cloudflare Workers AI, but an end-to-end live inference test from the public preview is still pending.
+- Voice capture, speech recognition and spoken AI replies are not connected.
+- Music generation and photorealistic live-action video generation are not connected.
+- The video studio must use realistic human actors, distinct culturally appropriate characters and consistent face/skin/hair/clothing across scenes; no anime/cartoon default.
+- Wallet UI is a foundation only. No real balance, deposits, withdrawals or payment settlement are active.
+- Download subscriptions and apps/websites access are not yet enforced by a payment provider.
+- Remote browser, cloud Android and advertiser integrations are not connected.
 
-Global Access must check provider terms, country eligibility, account requirements and device support. It must not falsify identity, GPS, residency or financial eligibility. Downloads must come from authorised sources.
+## Pricing rules recorded
+- Downloads: first 7 days free, then subscription only: NGN 500 weekly, NGN 1,500 monthly, NGN 18,000 yearly. No separate NGN 50 per-download fee.
+- Apps/websites access: first month free, then the proposed same weekly/monthly/yearly prices. The apps/websites and downloads trials remain separate pending a final decision about whether one subscription should unlock both.
+- Ordinary AI companion chat is intended to remain free.
 
-
-## Browser preview
-
-Open the live GistME browser preview at https://gistme-api.paulochochephilip2027.workers.dev/. The API health endpoint remains available at `/health`, and the API status endpoint at `/api/status`. This is a UI preview; live AI voice, authentication, payments, and remote access are not connected yet.
-
-
-## Trial and access policy
-The separate 7-day download trial and one-month apps/websites trial schema is documented in [docs/trials-and-entitlements.md](docs/trials-and-entitlements.md). The Appwrite profile fields are provisioned, but trial enforcement, authentication and payment settlement are not live yet.
+See [docs/trials-and-entitlements.md](docs/trials-and-entitlements.md) for the subscription and security requirements.
