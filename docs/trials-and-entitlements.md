@@ -1,45 +1,41 @@
-# GistME trials and access entitlements
+# GistME trials and subscriptions
 
-This document records the agreed product rules and the Appwrite schema foundation. It is not a claim that trial enforcement or payment processing is live.
+This document records the current product rules. It does not claim payment settlement or entitlement enforcement is live.
 
-## Product rules
+## Download subscription
+- The first 7 days of the download feature are free, beginning when the signed-in user first activates it.
+- After the free period, eligible downloads require an active subscription.
+- Plans: NGN 500 weekly, NGN 1,500 monthly, NGN 18,000 yearly.
+- There is no separate NGN 50 per-download fee under the subscription-only model.
+- Search, previews and failed downloads do not consume a download entitlement.
 
-- Eligible downloads: first 7 days free, beginning when a signed-in user first activates the download feature.
-- After that trial: NGN 50 for each successful eligible download.
-- A user must see the price and explicitly approve each charge.
-- Search, previews, and failed downloads are never charged.
-- Apps and websites access: first month free, beginning when the user first activates that feature; then NGN 1,500 per month.
-- The two trials are independent. Apps/websites Premium does not include AI companion chat.
-- Do not assume the apps/websites subscription includes downloads. Download fees remain separate.
-- No automatic deductions or renewals without explicit user consent.
+## Apps and websites access
+- The first month of eligible apps/websites access is free, beginning when the user first activates the feature.
+- Proposed plans: NGN 500 weekly, NGN 1,500 monthly, NGN 18,000 yearly.
+- The apps/websites access trial is separate from the 7-day downloads trial.
+- The download and apps/websites subscriptions are shown separately pending confirmation of whether one plan should unlock both.
 
-## Appwrite profile fields
+## AI companion
+- Ordinary AI companion chat, supportive conversation, learning and life-planning features are intended to remain free.
+- AI voice, video generation, music generation, payments and remote access are not represented as live unless a provider is integrated and tested.
 
-Database: `gistme_core`  
-Table: `user_profiles`
+## Appwrite schema
+Database: `gistme_core`; profile table: `user_profiles`.
+The profile table includes nullable download and apps trial timestamps, apps access status, and apps paid-through timestamp. The `wallet_ledger` table is prepared for transaction records but remains closed to public writes.
 
-| Field | Type | Purpose |
-|---|---|---|
-| `download_trial_started_at` | nullable datetime | Server-recorded first activation of the 7-day download trial |
-| `apps_trial_started_at` | nullable datetime | Server-recorded first activation of the separate one-month apps/websites trial |
-| `apps_access_status` | enum | `inactive`, `trial`, `active`, `expired`, `cancelled` |
-| `apps_access_paid_through` | nullable datetime | End of a paid apps/websites access period |
-
-All four fields have been created and verified as available in Appwrite.
-
-The existing `wallet_ledger` table includes user ID, transaction type, amount in minor currency units, currency, status, provider reference and creation time. It is not yet connected to a payment provider.
-
-## Required server-side enforcement before launch
-
-1. Authenticate the user with Appwrite Account.
-2. Use trusted server time; never trust a device clock or client-supplied trial dates.
-3. Start each trial only once, on the first authenticated activation of its feature.
-4. Use atomic, idempotent operations for paid download settlement so retries cannot charge twice.
-5. Charge only after the provider confirms a successful completed download, with the user's prior explicit approval.
-6. Keep wallet and ledger writes server-only. Do not grant public table permissions or expose an Appwrite API key in the app or public repository.
-7. Verify payment callbacks server-side before marking a subscription active.
-8. Keep downloads and app/web access as separate entitlements.
+## Security and payment requirements
+1. Authenticate users through Appwrite Account.
+2. Record trial activation and entitlement state on the server, using trusted server time.
+3. Keep wallet and ledger writes server-side; never allow client balance edits.
+4. Verify payment callbacks server-side before activating subscriptions.
+5. Use idempotent payment references and prevent duplicate settlements.
+6. Do not store provider secrets in the public GitHub repository or mobile app.
+7. Do not activate automatic renewal or deductions without clear user consent.
 
 ## Current status
-
-The Appwrite schema fields are present. Authentication, server-side trial activation/checking, idempotent charge settlement, payment-provider integration and entitlement enforcement are **not connected yet**. The public Cloudflare status endpoint currently reports authentication, payments, voice, music/video generation and remote access as not configured/not connected/not enabled. Do not represent this foundation as a production billing system.
+- Appwrite project and core schema exist.
+- GistME web preview is registered as an Appwrite web platform.
+- A Cloudflare Worker AI chat endpoint has been deployed; live inference still requires an end-to-end runtime test.
+- Mobile email/password authentication and chat client code are being added.
+- Wallet UI can show a not-yet-funded balance state; no real wallet deposits, withdrawals, or payment settlements are active.
+- Payment provider integration, subscription enforcement, voice, music/video generation, remote browser and cloud Android remain unconnected.
