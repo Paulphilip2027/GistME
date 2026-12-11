@@ -24,8 +24,8 @@ function AuthPanel({onUser}:{onUser:(user:User)=>void}) {
   if(mode==="signup"&&(!name.trim()||password.length<8)){setError("Enter your name and use at least 8 password characters.");return}
   setBusy(true);
   try{
-   if(mode==="signup") await account.create({userId:ID.unique(),email:email.trim(),password,name:name.trim()});
-   await account.createEmailPasswordSession({email:email.trim(),password});
+   if(mode==="signup") await account.create(ID.unique(),email.trim(),password,name.trim());
+   await account.createEmailPasswordSession(email.trim(),password);
    const user=await account.get(); onUser(user as User);
   }catch(e){setError(e instanceof Error?e.message:"Authentication failed. Please try again.")}
   finally{setBusy(false)}
@@ -64,7 +64,7 @@ function ChatPanel({apiOnline}:{apiOnline:boolean}) {
 }
 function AccountPanel({user,onUser}:{user:User|null;onUser:(user:User|null)=>void}) {
  const [busy,setBusy]=useState(false);
- const logout=async()=>{setBusy(true);try{await account.deleteSession({sessionId:"current"});onUser(null)}catch(e){onUser(null)}finally{setBusy(false)}};
+ const logout=async()=>{setBusy(true);try{await account.deleteSession("current");onUser(null)}catch(e){onUser(null)}finally{setBusy(false)}};
  return <ScrollView contentContainerStyle={{paddingBottom:28}}>
   <Text style={styles.eyebrow}>YOUR PROFILE</Text><Text style={styles.heading}>Account & Wallet</Text>
   {user?<View style={styles.card}><Text style={styles.cardTitle}>Hello, {user.name||"GistME member"}</Text><Text style={styles.body}>{user.email}</Text><Button label={busy?"Signing out…":"Sign out"} onPress={logout} secondary disabled={busy}/></View>:<AuthPanel onUser={onUser}/>}
